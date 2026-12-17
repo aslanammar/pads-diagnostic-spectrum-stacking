@@ -34,7 +34,7 @@ Lockbox (25 % held out before modelling, tested once): DSS AUROC 0.972 (PD vs HC
 Pre-specified examination-contrast features did not help (reported as a negative result).
 
 ## Layout
-- `protocol.md` — analysis protocol written before data access, dated amendments A1–A4.
+- `protocol.md` — analysis protocol written before data access, dated amendments A1–A5.
 - `experiment_log.md` — every development and evaluation run, including rejected ideas.
 - `notebooks/` — code: `dl_pads.py` (download with SHA256 check), `pd_prep.py` (signals, splits), `pd_features.py`,
   `pd_lib.py`, `pd_methods.py` (DSS, ablations, comparators), `pd_baselines.py` (Varghese replica, band-power
