@@ -1,0 +1,16 @@
+# Published subject-level results on PADS (values in %), copied from the papers (see paper/literature_matrix.md)
+study,inputs,task,auroc,ba,ba_sd
+Varghese2024,watch+nms,PD_HC,,91.16,4.92
+Varghese2024,watch,PD_HC,,78.99,7.66
+Varghese2024,nms,PD_HC,,89.79,3.03
+Varghese2024,watch+nms,PD_DD,,72.42,12.33
+Varghese2024,watch,PD_DD,,69.18,7.45
+Varghese2024,nms,PD_DD,,67.77,5.06
+NeuroEdgeX2026,watch+nms,PD_HC,97.04,91.01,2.69
+NeuroEdgeX2026,watch,PD_HC,91.15,81.84,2.30
+NeuroEdgeX2026,watch+nms,PD_DD,82.74,75.03,4.91
+NeuroEdgeX2026,watch,PD_DD,76.48,68.74,5.00
+NeuroEdgeX2026_M1M2LR,watch+nms,PD_HC,94.96,86.97,4.13
+NeuroEdgeX2026_M1M2LR,watch+nms,PD_DD,80.14,72.87,5.66
+Zannat2026_windowlevel,watch,PD_HC,96.3,93.2,
+Zannat2026_windowlevel,watch,PD_DD,96.0,90.9,

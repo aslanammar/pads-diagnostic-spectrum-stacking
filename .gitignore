@@ -1,0 +1,20 @@
+# data (PhysioNet PADS, not redistributed)
+data/
+# large predictions / caches / logs
+outputs/logs/
+outputs/dev/*.csv
+!outputs/dev/dev_results.csv
+outputs/preds/
+# manuscript drafts are not part of the code repository
+paper/*.docx
+paper/manuscript_text.py
+paper/build_manuscript.py
+paper/build_cover_letter.py
+paper/check_numbers.py
+paper/fill_text.json
+paper/github_url.txt
+paper/literature_matrix.md
+paper_notes.md
+__pycache__/
+*.pyc
+catboost_info/
