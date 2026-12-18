@@ -135,3 +135,41 @@ negative experiments stay in `experiment_log.md`.
   E-CV (lockbox only; ~70 min per 5-fold run on the shared CPU), and the interleaved-attention window model was stopped
   after more than 2.5 h of CPU training for a single lockbox fit (no result); only the 1-D CNN represents window-level
   deep models (lockbox and E-CV repeats 0-2).
+- A6 (2026-12-18, POST-HOC round requested after the final results were seen; written before any A6 code was run).
+  Aim: try to exceed the published PD-vs-DD results (NeuroEdge-X 3 x 5-fold: AUROC 82.74, BA 75.03; Varghese et al.:
+  BA 72.4). Exactly ten pre-listed candidates. They use only the inputs of the published studies (watch signals + 30 NMS
+  items); no age, sex or history fields. Unless stated otherwise, the motor input is the DSS gyroscope features
+  (more-/less-affected wrist, 3 segment views), the NMS expert is L2-LR C 0.1, fusion is the DSS LR meta-learner, and the
+  threshold rule is Youden's J.
+  C1 `a6_pairwise` - subtype decomposition: one binary LightGBM per task-negative class (PD vs ET, PD vs AP, PD vs MS,
+     PD vs other; PD vs HC for the HC task). The motor logit is the prevalence-weighted mean of the expert logits.
+  C2 `a6_probmeta` - full-probability stacking: the centred log-ratio class-probability vectors of the motor spectrum
+     model and of a multinomial NMS spectrum model, fed to an LR meta-learner (C 0.1).
+  C3 `a6_early` - early fusion: one multinomial LightGBM over all diagnostic classes on gyroscope view features + NMS
+     items (no stacking).
+  C4 `a6_cost` - cost-sensitive spectrum model: balanced class weights x2 for the task-negative classes and x0.5 for
+     classes outside the task.
+  C5 `a6_svm` - kernel learner: spectrum model with standardisation, PCA (64 components) and an RBF-SVM (Platt
+     probabilities) instead of LightGBM.
+  C6 `a6_setnet` - small deep model: a shared MLP encoder for each of the 22 recordings (task and side embeddings),
+     attention pooling, and a softmax over all classes. Trained on all non-test participants with the views as
+     augmentation; 5-seed ensemble.
+  C7 `a6_filter` - in-fold univariate filter: the top 300 gyroscope features by |Mann-Whitney AUROC - 0.5| for the task
+     on the training subjects, then the spectrum LightGBM.
+  C8 `a6_smote` - augmentation: within-class convex interpolation of training samples (SMOTE-like) so that every
+     class has at least 60 samples per view, then the spectrum LightGBM.
+  C9 `a6_multifam` - second feature family: an additional motor spectrum expert (multinomial LightGBM) on the
+     Varghese log-PSD + statistics features; 3 experts with the LR meta-learner.
+  C10 `a6_bagew` - variance reduction: 5-seed bagged spectrum motor expert + NMS, fused by equal-weight logit
+     averaging (DSS-EW fusion). Partly informed by a dev-CV row already seen (3-seed bag 0.854).
+  Selection (decided now): the highest dev-CV PD-vs-DD AUROC (3 x 5-fold inside the development set; pooled AUROC,
+  mean over repeats). A difference < 0.002 is a tie and goes to the cheaper candidate. Lockbox and E-CV play no role
+  in selection.
+  Evaluation: all ten are run on E-CV (10 x 5) and on the lockbox and reported in the supplement. The headline is the
+  dev-selected candidate. Nested-selection estimate: in every E-CV outer fold the candidate with the best inner-CV
+  AUROC on the outer-training subjects is chosen, and that candidate's outer predictions are scored. This prices in
+  the selection among ten candidates. The lockbox was opened before (A1/A4) and is not an untouched test for A6.
+  Claim rule (decided now): "numerically above the literature" = E-CV per-fold mean AUROC > 82.74 and BA > 75.03.
+  "Significantly above" also requires the lower limit of the 95 % corrected-t interval of the per-fold AUROCs
+  (Nadeau-Bengio) > 82.74, and Holm-adjusted paired DeLong p < 0.05 against the re-implemented band power + NMS LR and
+  the Varghese replica on the same folds. Otherwise the paper keeps the statement "matched, not exceeded".

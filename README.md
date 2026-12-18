@@ -33,6 +33,14 @@ Lockbox (25 % held out before modelling, tested once): DSS AUROC 0.972 (PD vs HC
 0.79–0.80, differences not significant). PD vs essential tremor AUROC 0.94; PD vs atypical parkinsonism 0.67.
 Pre-specified examination-contrast features did not help (reported as a negative result).
 
+**Post-hoc ten-candidate search for PD vs DD (protocol amendment A6).** Ten further candidates were pre-listed with a
+dev-CV-only selection rule and a claim rule: subtype-specific experts, class-probability stacking, early fusion,
+cost-sensitive weights, RBF-SVM, an attention network over the 22 recordings, an in-fold filter, within-class
+interpolation, an extra spectral feature family, and a 5-seed bag with equal-weight fusion. The selected candidate (the
+5-seed bag) reached a per-fold AUROC of 83.5 % and a BA of 74.5 %. Repeating the selection inside every outer fold
+(nested selection) gave 82.7 % / 73.6 %. The published PD-vs-DD result (82.7 % / 75.0 %) is therefore matched, not
+exceeded. Code: `notebooks/pd_a6.py`, `notebooks/pd_a6_report.py`; tables: `outputs/tables/a6_*.csv`.
+
 ## Layout
 - `protocol.md` — analysis protocol written before data access, dated amendments A1–A5.
 - `experiment_log.md` — every development and evaluation run, including rejected ideas.

@@ -121,6 +121,8 @@ def get(name, S):
     name = ALIASES.get(name.split('#')[0], name.split('#')[0])
     pd_lib.FEATVER[0] = '_v2' if name.endswith('@v2') else ''
     name = name.split('@')[0]
+    if name.startswith('a6_'):  # protocol amendment A6 candidates
+        import pd_a6; return pd_a6.get(name, S)
     nq = nms_cols(S) + ['nms_sum']
     # ---- proposed-method development variants ----
     if name == 'rec_lgbm':

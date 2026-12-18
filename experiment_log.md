@@ -96,3 +96,21 @@ Lockbox (25 %) results appear only after the FROZEN entry.
 - DSS-EW (post hoc) E-CV 0.835 / 0.980 (BA 0.740 / 0.920); lockbox 0.772 / 0.979.
 - Subtypes (DSS, E-CV): PD vs ET 0.937, other MD 0.836, MS 0.795, AP 0.673. Sex/age subgroups similar.
 - Stopped for compute (protocol A5): Varghese watch-only E-CV, interleaved-attention lockbox fit (>2.5 h, no result).
+
+## 2026-12-18 — protocol A6 (post hoc): ten pre-listed PD-vs-DD candidates
+- Requested after the final results: try to exceed the published PD-vs-DD result. Ten candidates, the selection rule
+  (dev-CV PD-DD AUROC) and the claim rule were written into protocol.md (A6) before any A6 code ran.
+- Code: notebooks/pd_a6.py (candidates), notebooks/pd_a6_report.py (selection, nested selection, tests); A6 E-CV and
+  lockbox predictions are written to outputs/preds_a6 so the frozen-analysis tables stay unchanged. run_cv now also
+  stores the inner-CV AUROC of every outer fit (column inner_auc), which the nested-selection estimate uses.
+- dev-CV PD-DD AUROC (selection criterion): C10 bagew 0.854 (selected), C4 cost 0.845, C8 smote 0.844, C7 filter 0.838,
+  C9 multifam 0.838, C2 probmeta 0.834, C3 early 0.832, C1 pairwise 0.830, C5 svm 0.828, C6 setnet 0.801
+  (references: DSS 0.842, DSS-EW 0.852). PD-HC 0.971-0.981 for all.
+- E-CV PD-DD per-fold AUROC / BA: C10 83.5 [corrected-t 95 % interval 78.4-88.6] / 74.5; others 80.3-83.1 / 71.4-74.2;
+  nested selection (choice repeated in every outer fold by inner-CV AUROC) 82.7 / 73.6. Published NeuroEdge-X: 82.74 / 75.03.
+  C10 vs band power + NMS: +0.032 (95 % CI -0.001 to +0.070), DeLong Holm p 0.14; vs Varghese replica Holm p 0.20.
+  PD-HC: C10 97.9 / 91.7 (DSS 98.0 / 93.2).
+- Lockbox (already opened, not an untouched test): C10 PD-DD 0.784; C3 early fusion 0.851 (not selected; E-CV 0.827).
+- Verdict by the A6 claim rule: the published PD-vs-DD result is matched, not exceeded (no candidate with BA > 75.03;
+  no lower confidence limit > 82.74). Paper keeps "matched, not exceeded"; the round is reported in Results III-I and
+  Supplement S4 (Tables S7-S8). Nested selection picked C3 in 18/50 folds, C10 in 14: inner-CV rankings are unstable.

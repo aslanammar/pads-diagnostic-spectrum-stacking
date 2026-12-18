@@ -31,6 +31,8 @@ def main(setting, names, tasks=('PD_DD', 'PD_HC'), reps=10):
 
 if __name__ == '__main__':
     a = sys.argv[1:]; tasks = ('PD_DD', 'PD_HC'); reps = 10
+    if a[0].startswith('--out='):  # separate prediction folder (A6 round: outputs/preds_a6)
+        PRED = os.path.join(OUT, a[0][6:]); os.makedirs(PRED, exist_ok=True); a = a[1:]
     if a[0].startswith('--task='): tasks = (a[0][7:],); a = a[1:]
     if a[0].startswith('--reps='): reps = int(a[0][7:]); a = a[1:]
     main(a[0], a[1:], tasks, reps)

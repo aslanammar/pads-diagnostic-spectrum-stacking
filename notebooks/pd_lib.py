@@ -187,16 +187,19 @@ def youden(y, p):
 def fit_predict(fitfun, Xtr, ytr, Xte, inner_seed=0, need_thr=True):
     """fitfun(Xtr, ytr, Xte) -> probabilities for Xte. Threshold by Youden on inner 5-fold OOF of the training set."""
     p = fitfun(Xtr, ytr, Xte)
-    thr = 0.5
+    thr = 0.5; LAST_INNER[0] = np.nan
     if isinstance(p, tuple):  # fitfun already returns inner out-of-fold training predictions
-        p, oof = p
+        p, oof = p; LAST_INNER[0] = roc_auc_score(ytr, oof)
         return p, (youden(ytr, oof) if need_thr else 0.5)
     if need_thr:
         oof = np.zeros(len(ytr))
         for a, b in StratifiedKFold(5, shuffle=True, random_state=inner_seed).split(Xtr, ytr):
             oof[b] = fitfun(Xtr.iloc[a] if hasattr(Xtr, 'iloc') else Xtr[a], ytr[a], Xtr.iloc[b] if hasattr(Xtr, 'iloc') else Xtr[b])
-        thr = youden(ytr, oof)
+        thr = youden(ytr, oof); LAST_INNER[0] = roc_auc_score(ytr, oof)
     return p, thr
+
+
+LAST_INNER = [np.nan]  # inner-CV AUROC on the training set of the last fit_predict call (used for nested selection)
 
 
 def task_subjects(S, task):
@@ -212,7 +215,7 @@ def run_cv(fitfun, X, S, task, folds, need_thr=True, tag=''):
             EXCLUDE.clear(); EXCLUDE.update(te_all)  # subjects of the outer test fold (any group): never used for fitting
             te = [i for i in te_all if i in yser.index]; tr = [i for i in ids if i not in set(te_all)]
             p, thr = fit_predict(fitfun, X.loc[tr], yser[tr].values, X.loc[te], inner_seed=r * 10 + k, need_thr=need_thr)
-            rows += [dict(id=i, rep=r, fold=k, y=int(yser[i]), p=float(pp), thr=float(thr)) for i, pp in zip(te, p)]
+            rows += [dict(id=i, rep=r, fold=k, y=int(yser[i]), p=float(pp), thr=float(thr), inner_auc=LAST_INNER[0]) for i, pp in zip(te, p)]
     return pd.DataFrame(rows)
 
 

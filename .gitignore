@@ -18,3 +18,5 @@ paper_notes.md
 __pycache__/
 *.pyc
 catboost_info/
+outputs/preds_a6/
+logs/
